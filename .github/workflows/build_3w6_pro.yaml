@@ -1,0 +1,45 @@
+name: Build Keebart 3w6 Pro
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build keebart/3w6_pro:nilaik
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli:latest
+
+    steps:
+      - name: Checkout Userspace
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Checkout Keebart QMK Fork
+        uses: actions/checkout@v6
+        with:
+          repository: Keebart/vial-qmk-keebart
+          ref: vial
+          path: qmk_firmware
+          submodules: recursive
+
+      - name: Install QMK CLI dependencies
+        run: pip install -r qmk_firmware/requirements.txt
+
+      - name: Configure QMK CLI
+        run: |
+          qmk config user.qmk_home=$GITHUB_WORKSPACE/qmk_firmware
+          qmk config user.overlay_dir=$GITHUB_WORKSPACE
+
+      - name: Build 3w6 Pro
+        run: qmk compile -kb keebart/3w6_pro -km nilaik
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        if: always() && !cancelled()
+        continue-on-error: true
+        with:
+          name: Firmware-3w6-pro
+          path: qmk_firmware/*.uf2
