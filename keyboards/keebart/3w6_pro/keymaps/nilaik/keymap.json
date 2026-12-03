@@ -35,12 +35,12 @@
             "KC_COMM",
             "KC_DOT",
             "KC_SLSH",
+            "KC_NO",
             "MO(1)",
             "LT(4,KC_BSPC)",
-            "KC_NO",
-            "KC_NO",
             "LT(2,KC_SPC)",
-            "MO(3)"
+            "MO(3)",
+            "KC_NO"
         ],
         [
             "RALT(KC_Q)",
