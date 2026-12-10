@@ -1,0 +1,7 @@
+enum custom_keycodes {
+    IDE_SWITCH_TO_VIM = SAFE_RANGE,
+    IDE_SWITCH_TO_GOLAND,
+    IDE_SWITCH_TO_VSCODE,
+    IDE_RENAME_SYMBOL,
+    IDE_RENAME_FILE,
+};
